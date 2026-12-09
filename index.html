@@ -3,784 +3,845 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vaniya Dhillon — Data Science & Full-Stack Portfolio</title>
+  <title>Vaniya Dhillon — Data Science, ML & Full-Stack Portfolio</title>
+  <meta name="description" content="Portfolio of Vaniya Dhillon — B.Tech CSDS student at NSUT building ML systems, full-stack web apps, and Outlier77." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- GSAP & ScrollTrigger -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          colors: {
-            cream: '#FAF7F2',
-            creamWarm: '#F3EDE2',
-            blushSoft: '#FCEEF2',
-            ink: '#1C1917',
-            inkMuted: '#57534E',
-            coral: '#E11D63',
-            amberAccent: '#D97706',
-            cobalt: '#2563EB',
-          },
           fontFamily: {
-            display: ['Fraunces', 'Georgia', 'serif'],
-            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            editorial: ['"Instrument Serif"', 'Georgia', 'serif'],
           },
-        },
-      },
-    };
-  </script>
-  <style>
-    body {
-      background-color: #FAF7F2;
-      color: #1C1917;
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+          colors: {
+            canvas: '#FAFAFA',
+            surface: '#FFFFFF',
+            ink: '#111111',
+            muted: '#666666',
+            subtle: '#8E8E93',
+            hairline: '#EAEAE8',
+            accent: '#E11D74',
+            accentSoft: '#FCE7F3',
+          },
+          boxShadow: {
+            card: '0 1px 2px rgba(0, 0, 0, 0.03), 0 8px 24px rgba(0, 0, 0, 0.025)',
+            cardHover: '0 4px 12px rgba(0, 0, 0, 0.04), 0 16px 36px rgba(0, 0, 0, 0.045)',
+            pill: '0 2px 10px rgba(0, 0, 0, 0.04)',
+          }
+        }
+      }
     }
-    h1, h2, h3, .font-editorial {
-      font-family: 'Fraunces', Georgia, serif;
+  </script>
+
+  <style>
+    ::selection {
+      background-color: #FCE7F3;
+      color: #111111;
+    }
+
+    body {
+      background-color: #FAFAFA;
+      color: #111111;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: clip;
+    }
+
+    .font-italic-accent {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
+      color: #E11D74;
+    }
+
+    .editorial-card {
+      background: #FFFFFF;
+      border: 1px solid #ECECE9;
+      border-radius: 28px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.025), 0 8px 24px rgba(0, 0, 0, 0.02);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.35s ease;
+    }
+
+    .editorial-card:hover {
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.035), 0 18px 38px rgba(0, 0, 0, 0.04);
+      border-color: #E2E2DE;
+    }
+
+    .soft-pill {
+      background: #FFFFFF;
+      border: 1px solid #E6E6E2;
+      color: #111111;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 0.22s ease,
+                  border-color 0.22s ease,
+                  box-shadow 0.22s ease;
+    }
+
+    .soft-pill:hover {
+      transform: translateY(-1px);
+      background-color: #F7F7F5;
+      border-color: #D6D6D0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .dark-pill {
+      background: #111111;
+      border: 1px solid #111111;
+      color: #FFFFFF;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 0.22s ease,
+                  box-shadow 0.22s ease;
+    }
+
+    .dark-pill:hover {
+      transform: translateY(-1px);
+      background: #242424;
+      box-shadow: 0 6px 16px rgba(17, 17, 17, 0.14);
+    }
+
+    .tag-pill {
+      background: #F6F6F4;
+      border: 1px solid #ECECE8;
+      color: #4A4A4A;
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .section-divider {
+      border-top: 1px solid #EAEAE6;
+    }
+
+    .arrow-glide {
+      display: inline-block;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    a:hover .arrow-glide-right,
+    button:hover .arrow-glide-right {
+      transform: translate(2px, -2px);
+    }
+
+    a:hover .arrow-glide-down,
+    button:hover .arrow-glide-down {
+      transform: translateY(2px);
+    }
+
+    a:hover .arrow-glide-x,
+    button:hover .arrow-glide-x {
+      transform: translateX(3px);
+    }
+
+    .modal-backdrop {
+      background: rgba(17, 17, 17, 0.42);
+      backdrop-filter: blur(6px);
     }
   </style>
 </head>
-<body class="antialiased selection:bg-coral/15 selection:text-coral">
+<body class="bg-canvas text-ink antialiased">
 
-  <!-- Top Navigation -->
-  <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-stone-200/80">
-    <div class="max-w-6xl mx-auto px-6 sm:px-10 h-20 flex items-center justify-between">
-      <a href="#about" class="font-editorial text-2xl sm:text-3xl font-bold tracking-tight text-ink">
-        vaniya<span class="text-coral">.</span>
+  <!-- Top Navigation Bar -->
+  <header id="top" class="sticky top-0 z-40 bg-canvas/90 backdrop-blur-md border-b border-black/[0.04]">
+    <div class="max-w-[1160px] mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Brand Wordmark -->
+      <a href="#top" class="font-editorial text-[30px] sm:text-[32px] leading-none tracking-[-0.02em] text-ink select-none">
+        vaniya<span class="text-accent">.</span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-inkMuted">
-        <a href="#about" class="hover:text-ink transition">About</a>
-        <a href="#projects" class="hover:text-ink transition">Projects</a>
-        <a href="#skills" class="hover:text-ink transition">Skills</a>
-        <a href="#experience" class="hover:text-ink transition">Leadership</a>
-        <a href="#connect" class="hover:text-ink transition">Connect</a>
+      <!-- Center Nav Links -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-7 text-[13.5px] font-medium text-[#555555]">
+        <a href="#about" class="hover:text-ink transition-colors">About</a>
+        <a href="#projects" class="hover:text-ink transition-colors">Projects</a>
+        <a href="#skills" class="hover:text-ink transition-colors">Skills</a>
+        <a href="#leadership" class="hover:text-ink transition-colors">Leadership</a>
+        <a href="#connect" class="hover:text-ink transition-colors">Connect</a>
       </nav>
 
-      <div class="flex items-center gap-3">
+      <!-- Right Action Pills -->
+      <div class="flex items-center gap-2.5">
         <a
-          href="./Vaniya_Dhillon_Resume.pdf"
+          href="Vaniya_Dhillon_Resume.pdf"
           target="_blank"
           rel="noopener noreferrer"
-          class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-sm font-semibold border border-stone-300 bg-white text-ink hover:border-ink transition"
+          class="soft-pill inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[13px] font-medium"
         >
-          Resume ↗
+          <span>Resume</span>
+          <span class="arrow-glide arrow-glide-right text-[12px] text-muted">↗</span>
         </a>
         <a
           href="#connect"
-          class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-sm font-semibold bg-ink text-cream hover:bg-coral transition"
+          class="dark-pill inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[13px] font-medium"
         >
-          Let's talk ↗
+          <span>Let's talk</span>
+          <span class="arrow-glide arrow-glide-right text-[12px] text-white/80">↗</span>
         </a>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- 1. HERO HEADLINE + ABOUT BELOW IT + PHOTO (LEFT) & FEATURED VIDEO (RIGHT) -->
-    <section id="about" class="max-w-6xl mx-auto px-6 sm:px-10 pt-12 pb-20 sm:pt-16 sm:pb-24">
-      <!-- Top Headline -->
-      <div class="max-w-4xl">
-        <p class="text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-coral mb-4">
-          • B.Tech CSDS @ NSUT • Data Science, ML &amp; Full-Stack Engineering
+    <!-- HERO & TOP SHOWCASE -->
+    <section id="about" class="max-w-[1160px] mx-auto px-5 sm:px-8 pt-7 pb-10 sm:pt-9 sm:pb-12">
+      <!-- Eyebrow -->
+      <div class="hero-stagger flex items-center gap-2 text-[11px] sm:text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[#6E6E73] mb-3.5">
+        <span class="w-1.5 h-1.5 rounded-full bg-accent inline-block"></span>
+        <span>B.TECH CSDS @ NSUT • DATA SCIENCE, ML &amp; FULL-STACK ENGINEERING</span>
+      </div>
+
+      <!-- Display Headline -->
+      <h1 class="hero-stagger text-[40px] sm:text-[56px] lg:text-[64px] font-bold tracking-[-0.035em] leading-[1.03] text-ink max-w-[920px]">
+        Scaling <span class="font-italic-accent text-[45px] sm:text-[63px] lg:text-[72px] tracking-[-0.01em] pr-1">bootstrapped 0-to-1 SaaS</span> in beta.
+      </h1>
+
+      <!-- About Bio Card -->
+      <div class="hero-stagger mt-5 editorial-card p-5 sm:p-6 max-w-[780px]">
+        <div class="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-subtle mb-1.5">
+          ABOUT • VANIYA DHILLON
+        </div>
+        <p class="text-[14.5px] sm:text-[15.5px] leading-[1.6] text-[#333333]">
+          CSDS student at NSUT building at the intersection of data science, machine learning, and full-stack software. Currently taking Outlier77 from closed beta to broader creator workflows using social media &amp; SEO, driven by passion, curiosity, and practical execution.
         </p>
+      </div>
 
-        <h1 class="text-4xl sm:text-6xl lg:text-[4rem] font-bold tracking-tight leading-[1.05] text-ink">
-          Scaling <span class="text-coral italic font-semibold">bootstrapped 0-to-1 SaaS</span> in beta.
-        </h1>
+      <!-- Hero CTA Row -->
+      <div class="hero-stagger mt-4 flex flex-wrap items-center gap-2.5">
+        <a
+          href="#projects"
+          class="dark-pill inline-flex items-center gap-2 px-4 py-2 rounded-full text-[13px] font-medium"
+        >
+          <span>Explore projects</span>
+          <span class="arrow-glide arrow-glide-down text-[12px]">↓</span>
+        </a>
+        <a
+          href="https://github.com/vanyadln"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="soft-pill inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[13px] font-medium"
+        >
+          <span>GitHub Profile</span>
+          <span class="arrow-glide arrow-glide-right text-[12px] text-muted">↗</span>
+        </a>
+        <a
+          href="https://www.linkedin.com/in/vaniya-dhillon-4361602a8/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="soft-pill inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[13px] font-medium"
+        >
+          <span>LinkedIn</span>
+          <span class="arrow-glide arrow-glide-right text-[12px] text-muted">↗</span>
+        </a>
+      </div>
 
-        <!-- About Paragraph Directly Below Headline -->
-        <div class="mt-6 bg-white rounded-3xl p-6 sm:p-7 border border-stone-200/90 shadow-sm">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <span class="text-xs font-bold uppercase tracking-[0.16em] text-inkMuted">
-              About • Vaniya Dhillon
-            </span>
+      <!-- Split Showcase: Left Portrait Card + Right Featured Product Card -->
+      <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <!-- Left Portrait Card (5 cols) -->
+        <div class="hero-stagger lg:col-span-5 editorial-card p-3.5 sm:p-4 flex flex-col justify-between">
+          <div class="relative w-full h-[360px] sm:h-[400px] rounded-[20px] overflow-hidden bg-[#F2F2EF]">
+            <img
+              src="images/potrait.jpg"
+              alt="Vaniya Dhillon portrait"
+              loading="eager"
+              decoding="async"
+              class="w-full h-full object-cover object-[50%_72%] scale-[1.45] origin-top"
+            />
           </div>
-          <p class="text-base sm:text-lg text-ink leading-relaxed">
-            CSDS student at NSUT building at the intersection of data science, machine learning, and full-stack software. Currently taking Outlier77 from closed beta to broader creator workflows using social media &amp; SEO, driven by passion, curiosity, and practical execution.
+          <div class="pt-3 px-1 flex items-center justify-between text-[13px]">
+            <span class="font-medium text-ink">Vaniya Dhillon</span>
+            <a href="#education" class="inline-flex items-center gap-1 font-medium text-accent hover:opacity-80 transition-opacity">
+              <span>Education</span>
+              <span class="arrow-glide arrow-glide-down text-[12px]">↓</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Featured Product Card (7 cols) -->
+        <div class="hero-stagger lg:col-span-7 editorial-card p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-3">
+              <span class="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#D97706]">
+                FEATURED PRODUCT • CLOSED BETA
+              </span>
+              <button
+                type="button"
+                onclick="openCaseStudy()"
+                class="text-[12.5px] font-medium text-[#444444] hover:text-ink inline-flex items-center gap-1 transition-colors cursor-pointer"
+              >
+                <span>Full case study</span>
+                <span class="arrow-glide arrow-glide-x text-[13px]">→</span>
+              </button>
+            </div>
+
+            <h2 class="mt-1.5 text-[22px] sm:text-[26px] font-bold tracking-[-0.025em] text-ink">
+              Outlier77 — Creator Intelligence Platform
+            </h2>
+          </div>
+
+          <!-- Auto-playing Slideshow Stage -->
+          <div class="my-3.5 relative w-full h-[310px] sm:h-[350px] rounded-[20px] overflow-hidden bg-[#F7F7F5] border border-[#ECECE8]">
+            <img
+              id="outlierSlideImg"
+              src="images/outlier-1.png"
+              alt="Outlier77 product preview"
+              loading="eager"
+              decoding="async"
+              class="w-full h-full object-contain bg-white"
+            />
+          </div>
+
+          <div class="pt-1 flex flex-wrap items-center justify-between gap-2 text-[12.5px] text-muted">
+            <span>12 closed-beta users • 5 → 25 categories</span>
+            <a
+              href="https://github.com/vanyadln"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-semibold text-ink hover:text-accent inline-flex items-center gap-1 transition-colors"
+            >
+              <span>GitHub</span>
+              <span class="arrow-glide arrow-glide-right text-[12px]">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 / EDUCATION -->
+    <section id="education" class="section-divider max-w-[1160px] mx-auto px-5 sm:px-8 py-14 sm:py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <div class="lg:col-span-4">
+          <div class="text-[11px] font-semibold uppercase tracking-[0.14em] text-subtle">
+            01 / EDUCATION
+          </div>
+          <h2 class="mt-2.5 text-[30px] sm:text-[36px] font-bold tracking-[-0.03em] leading-[1.12] text-ink">
+            Academic foundation in <span class="font-italic-accent text-[34px] sm:text-[40px] font-normal">computing &amp; data</span>
+          </h2>
+          <p class="mt-3 text-[14px] leading-[1.65] text-muted max-w-[340px]">
+            Structured training in computer science, data structures, statistics, and applied machine learning.
           </p>
         </div>
 
-        <div class="mt-7 flex flex-wrap items-center gap-3.5">
+        <div class="lg:col-span-8 space-y-4">
+          <!-- NSUT Card -->
+          <div class="reveal-card editorial-card p-6 sm:p-7">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <h3 class="text-[18px] sm:text-[19px] font-bold tracking-[-0.02em] text-ink">
+                  Netaji Subhas University of Technology (NSUT)
+                </h3>
+                <p class="text-[13.5px] text-muted mt-0.5">
+                  B.Tech in Computer Science and Data Science (CSDS)
+                </p>
+                <p class="mt-2.5 text-[13.5px] font-semibold text-accent">
+                  CGPA: 7.28 / 10
+                </p>
+              </div>
+              <span class="text-[12.5px] font-medium text-subtle">2024 – 2028</span>
+            </div>
+            <p class="mt-3.5 text-[14px] leading-[1.65] text-[#444444]">
+              Focused on data science pipelines, machine learning foundations, software engineering, and analytical problem-solving alongside hands-on product building.
+            </p>
+          </div>
+
+          <!-- School Card -->
+          <div class="reveal-card editorial-card p-6 sm:p-7">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <h3 class="text-[18px] sm:text-[19px] font-bold tracking-[-0.02em] text-ink">
+                  Bal Bhavan International School
+                </h3>
+                <p class="text-[13.5px] text-muted mt-0.5">
+                  Senior Secondary &amp; Secondary Education
+                </p>
+              </div>
+              <span class="text-[12.5px] font-medium text-subtle">Completed</span>
+            </div>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="tag-pill">Class X: 96%</span>
+              <span class="tag-pill">Class XII: 90%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / SELECTED PROJECTS -->
+    <section id="projects" class="section-divider max-w-[1160px] mx-auto px-5 sm:px-8 py-14 sm:py-16">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <div class="text-[11px] font-semibold uppercase tracking-[0.14em] text-subtle">
+            02 / SELECTED PROJECTS
+          </div>
+          <h2 class="mt-2.5 text-[30px] sm:text-[36px] font-bold tracking-[-0.03em] leading-[1.12] text-ink">
+            Systems built with <span class="font-italic-accent text-[34px] sm:text-[40px] font-normal">real-world utility</span>
+          </h2>
+        </div>
+        <a
+          href="https://github.com/vanyadln"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="soft-pill self-start sm:self-auto inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[13px] font-medium"
+        >
+          <span>All repositories</span>
+          <span class="arrow-glide arrow-glide-right text-[12px] text-muted">↗</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Project 1: Outlier77 -->
+        <article class="reveal-card editorial-card p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-accent">
+              <span>01 • SAAS &amp; ANALYTICS</span>
+              <span class="text-subtle font-medium normal-case tracking-normal text-[12px]">Closed Beta</span>
+            </div>
+            <h3 class="mt-2.5 text-[20px] font-bold tracking-[-0.02em] text-ink">
+              Outlier77
+            </h3>
+            <p class="mt-2 text-[14px] leading-[1.65] text-[#444444]">
+              Creator intelligence platform helping spot high-performing content patterns and category momentum. Scaled across 12 closed-beta users while expanding from 5 to 25 content categories.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-[#F0F0EC] flex items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="tag-pill">Product Analytics</span>
+              <span class="tag-pill">Growth &amp; SEO</span>
+            </div>
+            <button
+              type="button"
+              onclick="openCaseStudy()"
+              class="text-[13px] font-semibold text-ink hover:text-accent inline-flex items-center gap-1 transition-colors cursor-pointer shrink-0"
+            >
+              <span>Case study</span>
+              <span class="arrow-glide arrow-glide-x text-[13px]">→</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Project 2: ML & Data Workflows -->
+        <article class="reveal-card editorial-card p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-subtle">
+              <span>02 • MACHINE LEARNING</span>
+              <span class="text-subtle font-medium normal-case tracking-normal text-[12px]">Python &amp; Data</span>
+            </div>
+            <h3 class="mt-2.5 text-[20px] font-bold tracking-[-0.02em] text-ink">
+              Applied ML &amp; Data Pipelines
+            </h3>
+            <p class="mt-2 text-[14px] leading-[1.65] text-[#444444]">
+              End-to-end exploratory data analysis, feature engineering, predictive modeling, and evaluation workflows focused on clean reproducibility and actionable insights.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-[#F0F0EC] flex items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="tag-pill">Python</span>
+              <span class="tag-pill">Pandas &amp; Scikit-Learn</span>
+            </div>
+            <a
+              href="https://github.com/vanyadln"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-[13px] font-semibold text-ink hover:text-accent inline-flex items-center gap-1 transition-colors shrink-0"
+            >
+              <span>GitHub</span>
+              <span class="arrow-glide arrow-glide-right text-[12px]">↗</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 3: Full-Stack Web Apps -->
+        <article class="reveal-card editorial-card p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-subtle">
+              <span>03 • FULL-STACK WEB</span>
+              <span class="text-subtle font-medium normal-case tracking-normal text-[12px]">Web Systems</span>
+            </div>
+            <h3 class="mt-2.5 text-[20px] font-bold tracking-[-0.02em] text-ink">
+              Interactive Web Applications
+            </h3>
+            <p class="mt-2 text-[14px] leading-[1.65] text-[#444444]">
+              Responsive interfaces, structured backend endpoints, and clean state handling built for fast load times, clarity, and everyday usability.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-[#F0F0EC] flex items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="tag-pill">JavaScript / TypeScript</span>
+              <span class="tag-pill">APIs &amp; UI</span>
+            </div>
+            <a
+              href="https://github.com/vanyadln"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-[13px] font-semibold text-ink hover:text-accent inline-flex items-center gap-1 transition-colors shrink-0"
+            >
+              <span>GitHub</span>
+              <span class="arrow-glide arrow-glide-right text-[12px]">↗</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 4: Featured Walkthrough Video -->
+        <article class="reveal-card editorial-card p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-subtle">
+              <span>04 • PRODUCT WALKTHROUGH</span>
+              <span class="text-subtle font-medium normal-case tracking-normal text-[12px]">Live Capture</span>
+            </div>
+            <h3 class="mt-2.5 text-[20px] font-bold tracking-[-0.02em] text-ink">
+              Product Demo &amp; Build Log
+            </h3>
+            <p class="mt-2 text-[14px] leading-[1.65] text-[#444444]">
+              Direct screen walkthrough highlighting real product iteration, interface polish, and workflow execution.
+            </p>
+          </div>
+          <div class="mt-4 rounded-[18px] overflow-hidden border border-[#ECECE8] bg-[#111111] h-[210px]">
+            <video
+              src="images/recording-1.mov"
+              autoplay
+              loop
+              muted
+              playsinline
+              class="w-full h-full object-cover"
+            ></video>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 03 / SKILLS & TOOLKIT -->
+    <section id="skills" class="section-divider max-w-[1160px] mx-auto px-5 sm:px-8 py-14 sm:py-16">
+      <div class="mb-8">
+        <div class="text-[11px] font-semibold uppercase tracking-[0.14em] text-subtle">
+          03 / SKILLS &amp; TOOLKIT
+        </div>
+        <h2 class="mt-2.5 text-[30px] sm:text-[36px] font-bold tracking-[-0.03em] leading-[1.12] text-ink">
+          Tools across <span class="font-italic-accent text-[34px] sm:text-[40px] font-normal">data, code &amp; growth</span>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="reveal-card editorial-card p-6">
+          <div class="text-[11px] font-semibold uppercase tracking-[0.12em] text-accent">DATA &amp; MACHINE LEARNING</div>
+          <h3 class="mt-1.5 text-[18px] font-bold text-ink">Analytics &amp; Modeling</h3>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="tag-pill">Python</span>
+            <span class="tag-pill">SQL</span>
+            <span class="tag-pill">Pandas &amp; NumPy</span>
+            <span class="tag-pill">Scikit-Learn</span>
+            <span class="tag-pill">Data Visualization</span>
+            <span class="tag-pill">Statistical Analysis</span>
+          </div>
+        </div>
+
+        <div class="reveal-card editorial-card p-6">
+          <div class="text-[11px] font-semibold uppercase tracking-[0.12em] text-subtle">SOFTWARE ENGINEERING</div>
+          <h3 class="mt-1.5 text-[18px] font-bold text-ink">Full-Stack &amp; Tooling</h3>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="tag-pill">HTML &amp; CSS</span>
+            <span class="tag-pill">Tailwind CSS</span>
+            <span class="tag-pill">JavaScript</span>
+            <span class="tag-pill">Git &amp; GitHub</span>
+            <span class="tag-pill">REST APIs</span>
+            <span class="tag-pill">GSAP</span>
+          </div>
+        </div>
+
+        <div class="reveal-card editorial-card p-6">
+          <div class="text-[11px] font-semibold uppercase tracking-[0.12em] text-subtle">PRODUCT &amp; EXECUTION</div>
+          <h3 class="mt-1.5 text-[18px] font-bold text-ink">0-to-1 &amp; Distribution</h3>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="tag-pill">0-to-1 Product</span>
+            <span class="tag-pill">User Feedback Loops</span>
+            <span class="tag-pill">SEO Fundamentals</span>
+            <span class="tag-pill">Social Distribution</span>
+            <span class="tag-pill">Rapid Prototyping</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / LEADERSHIP & INITIATIVES -->
+    <section id="leadership" class="section-divider max-w-[1160px] mx-auto px-5 sm:px-8 py-14 sm:py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <div class="lg:col-span-4">
+          <div class="text-[11px] font-semibold uppercase tracking-[0.14em] text-subtle">
+            04 / LEADERSHIP &amp; INITIATIVES
+          </div>
+          <h2 class="mt-2.5 text-[30px] sm:text-[36px] font-bold tracking-[-0.03em] leading-[1.12] text-ink">
+            Ownership &amp; <span class="font-italic-accent text-[34px] sm:text-[40px] font-normal">community momentum</span>
+          </h2>
+          <p class="mt-3 text-[14px] leading-[1.65] text-muted">
+            Taking initiative from early ideation through real user adoption and collaborative execution.
+          </p>
+        </div>
+
+        <div class="lg:col-span-8 space-y-4">
+          <div class="reveal-card editorial-card p-6 sm:p-7">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="text-[18px] font-bold text-ink">Founder &amp; Builder — Outlier77</h3>
+              <span class="text-[12.5px] text-subtle">0-to-1 Beta</span>
+            </div>
+            <p class="mt-2 text-[14px] leading-[1.65] text-[#444444]">
+              Drove product direction, category expansion (5 → 25 categories), onboarding for 12 closed-beta users, and organic acquisition across social media and SEO.
+            </p>
+          </div>
+
+          <div class="reveal-card editorial-card p-6 sm:p-7">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="text-[18px] font-bold text-ink">Collaborative Technical &amp; Team Execution</h3>
+              <span class="text-[12.5px] text-subtle">NSUT &amp; Beyond</span>
+            </div>
+            <p class="mt-2 text-[14px] leading-[1.65] text-[#444444]">
+              Partnering with peers on technical builds, structured problem-solving, and clear communication from concept to shipped deliverables.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 / CONNECT -->
+    <section id="connect" class="section-divider max-w-[1160px] mx-auto px-5 sm:px-8 py-14 sm:py-16">
+      <div class="editorial-card p-7 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="max-w-[540px]">
+          <div class="text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">
+            05 / GET IN TOUCH
+          </div>
+          <h2 class="mt-2 text-[28px] sm:text-[36px] font-bold tracking-[-0.03em] leading-[1.12] text-ink">
+            Open to <span class="font-italic-accent text-[32px] sm:text-[40px] font-normal">internships</span>, data &amp; product roles
+          </h2>
+          <p class="mt-2.5 text-[14.5px] leading-[1.65] text-muted">
+            Interested in data science, analytics, machine learning, and high-ownership engineering internships.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
           <a
-            href="#projects"
-            class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-ink text-cream text-sm font-semibold hover:bg-coral transition shadow-sm"
+            href="mailto:vaniyadhillon06@gmail.com"
+            class="dark-pill inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-[13.5px] font-medium"
           >
-            Explore projects ↓
+            <span>Email Vaniya</span>
+            <span class="arrow-glide arrow-glide-right text-[12px]">↗</span>
+          </a>
+          <a
+            href="https://www.linkedin.com/in/vaniya-dhillon-4361602a8/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="soft-pill inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-[13.5px] font-medium"
+          >
+            <span>LinkedIn</span>
+            <span class="arrow-glide arrow-glide-right text-[12px] text-muted">↗</span>
           </a>
           <a
             href="https://github.com/vanyadln"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white border border-stone-300 text-ink text-sm font-semibold hover:border-ink transition"
+            class="soft-pill inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-[13.5px] font-medium"
           >
-            GitHub Profile ↗
-          </a>
-          <a
-            href="https://www.linkedin.com/in/vaniya-dhillon-7322a4324/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white border border-stone-300 text-ink text-sm font-semibold hover:border-ink transition"
-          >
-            LinkedIn ↗
-          </a>
-        </div>
-      </div>
-
-      <!-- Row Below About: Zoomed Portrait on Left | Autoplay Featured Video on Right -->
-      <div class="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
-        <!-- Leftmost Side: Portrait Photo Zoomed In Closer -->
-        <div class="lg:col-span-5 bg-white rounded-3xl p-4 sm:p-5 border border-stone-200/90 shadow-sm flex flex-col justify-between">
-          <div class="w-full h-[500px] sm:h-[580px] overflow-hidden rounded-2xl bg-creamWarm">
-            <img
-              src="./images/potrait.jpg"
-              alt="Vaniya Dhillon portrait"
-              class="w-full h-full object-cover object-[50%_72%] scale-[1.45]"
-            />
-          </div>
-          <div class="mt-3 pt-2 flex items-center justify-between text-xs text-inkMuted px-1">
-            <span class="font-semibold text-ink">Vaniya Dhillon</span>
-            <a href="#education" class="font-semibold text-coral hover:underline">
-              Education ↓
-            </a>
-          </div>
-        </div>
-
-        <!-- Right Side: Featured Product Autoplay Video (Clean, No Overlay Button) -->
-        <div class="lg:col-span-7 bg-white rounded-3xl p-5 sm:p-6 border border-stone-200/90 shadow-sm flex flex-col justify-between">
-          <div>
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <span class="text-xs font-bold uppercase tracking-widest text-amberAccent">
-                Featured Product • Closed Beta
-              </span>
-              <a
-                href="#outlier77"
-                class="text-xs sm:text-sm font-semibold text-ink hover:text-coral underline underline-offset-4"
-              >
-                Full case study →
-              </a>
-            </div>
-            <h2 class="text-2xl sm:text-3xl font-bold text-ink">
-              Outlier77 — Creator Intelligence Platform
-            </h2>
-          </div>
-
-          <!-- Autoplaying Video Stage -->
-          <div class="relative mt-4 rounded-2xl overflow-hidden border border-stone-200 bg-creamWarm h-[440px] sm:h-[500px] flex items-center justify-center">
-            <video
-              id="hero-featured-video"
-              src="./images/recording-1.mov"
-              autoplay
-              muted
-              loop
-              playsinline
-              class="w-full h-full object-cover"
-            >
-              Your browser does not support the video tag.
-            </video>
-          </div>
-
-          <div class="mt-4 pt-3 border-t border-stone-100 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-inkMuted">
-            <span>12 closed-beta users • 5 → 25 categories</span>
-            <a
-              href="https://github.com/vanyadln/Outlier77"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="font-semibold text-ink hover:text-coral"
-            >
-              GitHub ↗
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <hr class="border-stone-200/80 max-w-6xl mx-auto" />
-
-    <!-- 2. EDUCATION -->
-    <section id="education" class="max-w-6xl mx-auto px-6 sm:px-10 py-20 sm:py-24">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-        <div class="lg:col-span-5">
-          <p class="text-xs font-bold uppercase tracking-[0.18em] text-inkMuted mb-3">
-            01 / Education
-          </p>
-          <h2 class="text-3xl sm:text-4xl font-bold leading-tight text-ink">
-            Academic foundation in <span class="text-coral">computing &amp; data.</span>
-          </h2>
-          <p class="mt-4 text-inkMuted leading-relaxed">
-            Building strong fundamentals across statistics, machine learning, data structures, and modern software systems.
-          </p>
-          <div class="mt-6 flex flex-wrap gap-3 text-sm font-semibold">
-            <a href="https://github.com/vanyadln" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-white border border-stone-300 hover:border-ink transition">
-              GitHub ↗
-            </a>
-            <a href="https://www.linkedin.com/in/vaniya-dhillon-7322a4324/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-white border border-stone-300 hover:border-ink transition">
-              LinkedIn ↗
-            </a>
-            <a href="https://leetcode.com/u/vaniyadhillon/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-white border border-stone-300 hover:border-ink transition">
-              LeetCode ↗
-            </a>
-          </div>
-        </div>
-
-        <div class="lg:col-span-7 space-y-5">
-          <!-- NSUT -->
-          <div class="bg-white rounded-3xl p-6 sm:p-7 border border-stone-200/90 shadow-sm">
-            <div class="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 class="text-xl font-bold text-ink">Netaji Subhas University of Technology (NSUT)</h3>
-              <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-creamWarm text-ink">
-                2024 – Present
-              </span>
-            </div>
-            <p class="text-sm text-inkMuted mt-1">Dwarka, New Delhi</p>
-            <p class="mt-3 text-sm sm:text-base font-medium text-ink">
-              Bachelor of Technology — Computer Science with Specialization in Data Science
-            </p>
-          </div>
-
-          <!-- School -->
-          <div class="bg-white rounded-3xl p-6 sm:p-7 border border-stone-200/90 shadow-sm">
-            <div class="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 class="text-xl font-bold text-ink">Bal Bhavan International School</h3>
-              <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-creamWarm text-ink">
-                Completed 2024
-              </span>
-            </div>
-            <p class="text-sm text-inkMuted mt-1">Dwarka, New Delhi • CBSE Board</p>
-            <p class="mt-3 text-sm sm:text-base text-inkMuted">
-              <span class="font-semibold text-ink">Class X:</span> 96% &nbsp;•&nbsp;
-              <span class="font-semibold text-ink">Class XII:</span> 90%
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. PROJECTS (Pink Section + Fast GSAP Auto-Slideshow 1 to 5 for Outlier77) -->
-    <section id="projects" class="bg-blushSoft/75 border-y border-stone-200/80 py-20 sm:py-24">
-      <div class="max-w-6xl mx-auto px-6 sm:px-10">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-          <div>
-            <p class="text-xs font-bold uppercase tracking-[0.18em] text-coral mb-2">
-              02 / Selected Projects (4)
-            </p>
-            <h2 class="text-4xl sm:text-5xl font-bold text-ink">
-              Made to <span class="text-coral">ship &amp; inspect.</span>
-            </h2>
-          </div>
-
-          <!-- Filter Buttons -->
-          <div class="flex flex-wrap gap-2" id="project-filters">
-            <button data-filter="all" class="filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-ink text-cream transition">
-              All (4)
-            </button>
-            <button data-filter="ml" class="filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-ink border border-stone-200 hover:border-ink transition">
-              Data &amp; ML
-            </button>
-            <button data-filter="fullstack" class="filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-ink border border-stone-200 hover:border-ink transition">
-              Full-Stack &amp; Telemetry
-            </button>
-          </div>
-        </div>
-
-        <div class="space-y-8">
-          <!-- PROJECT 1: OUTLIER77 (Fast GSAP Auto-Slideshow 1 -> 5) -->
-          <article id="outlier77" data-category="fullstack ml" class="project-card bg-white rounded-3xl p-6 sm:p-9 border border-stone-200/90 shadow-sm">
-            <div class="flex flex-wrap items-start justify-between gap-4 pb-6 border-b border-stone-100">
-              <div>
-                <div class="flex flex-wrap items-center gap-2 mb-2">
-                  <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-100 text-amber-900">
-                    Closed Beta • Oct 2026 – Present
-                  </span>
-                  <span class="text-xs font-semibold text-inkMuted">Next.js 15 • TypeScript • Supabase • Razorpay</span>
-                </div>
-                <h3 class="text-2xl sm:text-3xl font-bold text-ink">
-                  Outlier77 — Creator Intelligence Platform
-                </h3>
-              </div>
-              <a
-                href="https://github.com/vanyadln/Outlier77"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-sm font-semibold bg-ink text-cream hover:bg-coral transition"
-              >
-                GitHub ↗
-              </a>
-            </div>
-
-            <div class="mt-7 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-              <!-- Large Fast GSAP Auto-Advancing Slideshow (outlier-1.png to outlier-5.png) -->
-              <div class="lg:col-span-7 space-y-4" id="outlier-slideshow-box">
-                <div class="relative rounded-2xl border border-stone-200 bg-cream p-3 sm:p-5 overflow-hidden">
-                  <img
-                    id="outlier-main-img"
-                    src="./images/outlier-1.png"
-                    alt="outlier-1.png"
-                    class="w-full h-[460px] sm:h-[560px] object-contain rounded-xl select-none"
-                  />
-                  <div class="mt-4 flex items-center justify-between text-xs sm:text-sm text-inkMuted px-1">
-                    <span id="outlier-slide-counter" class="font-bold text-ink">outlier-1.png (1 / 5)</span>
-                    <div class="flex items-center gap-2" id="outlier-dots">
-                      <button type="button" onclick="selectOutlierSlide(0, true)" aria-label="Slide 1" class="outlier-dot w-7 h-2.5 rounded-full bg-coral transition-all"></button>
-                      <button type="button" onclick="selectOutlierSlide(1, true)" aria-label="Slide 2" class="outlier-dot w-2.5 h-2.5 rounded-full bg-stone-300 transition-all"></button>
-                      <button type="button" onclick="selectOutlierSlide(2, true)" aria-label="Slide 3" class="outlier-dot w-2.5 h-2.5 rounded-full bg-stone-300 transition-all"></button>
-                      <button type="button" onclick="selectOutlierSlide(3, true)" aria-label="Slide 4" class="outlier-dot w-2.5 h-2.5 rounded-full bg-stone-300 transition-all"></button>
-                      <button type="button" onclick="selectOutlierSlide(4, true)" aria-label="Slide 5" class="outlier-dot w-2.5 h-2.5 rounded-full bg-stone-300 transition-all"></button>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- 5 Thumbnails in Exact Folder Order 1 -> 5 -->
-                <div class="grid grid-cols-5 gap-3">
-                  <button type="button" onclick="selectOutlierSlide(0, true)" class="outlier-thumb ring-2 ring-coral rounded-xl overflow-hidden h-20 sm:h-24 bg-cream border border-stone-200 p-1.5">
-                    <img src="./images/outlier-1.png" alt="outlier-1.png" class="w-full h-full object-contain" />
-                  </button>
-                  <button type="button" onclick="selectOutlierSlide(1, true)" class="outlier-thumb rounded-xl overflow-hidden h-20 sm:h-24 bg-cream border border-stone-200 p-1.5 opacity-75 hover:opacity-100">
-                    <img src="./images/outlier-2.png" alt="outlier-2.png" class="w-full h-full object-contain" />
-                  </button>
-                  <button type="button" onclick="selectOutlierSlide(2, true)" class="outlier-thumb rounded-xl overflow-hidden h-20 sm:h-24 bg-cream border border-stone-200 p-1.5 opacity-75 hover:opacity-100">
-                    <img src="./images/outlier-3.png" alt="outlier-3.png" class="w-full h-full object-contain" />
-                  </button>
-                  <button type="button" onclick="selectOutlierSlide(3, true)" class="outlier-thumb rounded-xl overflow-hidden h-20 sm:h-24 bg-cream border border-stone-200 p-1.5 opacity-75 hover:opacity-100">
-                    <img src="./images/outlier-4.png" alt="outlier-4.png" class="w-full h-full object-contain" />
-                  </button>
-                  <button type="button" onclick="selectOutlierSlide(4, true)" class="outlier-thumb rounded-xl overflow-hidden h-20 sm:h-24 bg-cream border border-stone-200 p-1.5 opacity-75 hover:opacity-100">
-                    <img src="./images/outlier-5.png" alt="outlier-5.png" class="w-full h-full object-contain" />
-                  </button>
-                </div>
-              </div>
-
-              <!-- Bullets -->
-              <div class="lg:col-span-5">
-                <ul class="space-y-3 text-sm sm:text-base text-inkMuted leading-relaxed list-disc pl-5">
-                  <li>Owned end-to-end execution of a data-driven YouTube analytics platform for creators, translating user research and performance metrics into product positioning, system architecture, and an acquisition funnel.</li>
-                  <li>Built and tested the waitlist-to-invite onboarding flow with <strong class="text-ink">12 closed-beta users</strong>, incorporating their feedback to expand creator niche coverage from <strong class="text-ink">5 to 25 categories</strong> and introduce cross-niche video analysis with customized hook and script generation.</li>
-                  <li>Integrated <strong class="text-ink">Razorpay payment webhooks</strong> to validate monetization and test pay-as-you-go credit top-ups prior to public release.</li>
-                  <li>Architected a cost-efficient, multi-model AI pipeline across <strong class="text-ink">6 product features</strong>, using <strong class="text-ink">Gemini Flash</strong> for data-intensive analysis and <strong class="text-ink">Claude Sonnet</strong> for advanced hook, script, and idea evaluation workflows.</li>
-                  <li>Engineered data and application layers with <strong class="text-ink">Next.js 15, TypeScript, and Supabase</strong> (PostgreSQL/RLS), applying batching and sampling to optimize <strong class="text-ink">YouTube Data API v3</strong> quota usage and reduce operating cost.</li>
-                </ul>
-              </div>
-            </div>
-          </article>
-
-          <!-- PROJECT 2: NEURALFORENSIC (GitHub + Live App Only, No Report Link or Extra Pictures) -->
-          <article id="neuralforensic" data-category="ml" class="project-card bg-white rounded-3xl p-6 sm:p-9 border border-stone-200/90 shadow-sm">
-            <div class="flex flex-wrap items-start justify-between gap-4 pb-6 border-b border-stone-100">
-              <div>
-                <div class="flex flex-wrap items-center gap-2 mb-2">
-                  <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-blue-50 text-cobalt">
-                    AI Security &amp; Mechanistic Diagnostics
-                  </span>
-                  <span class="text-xs font-semibold text-inkMuted">PyTorch • PCA • DBSCAN • Layer-15 Hooks</span>
-                </div>
-                <h3 class="text-2xl sm:text-3xl font-bold text-ink">
-                  NeuralForensic — Backdoor Detection Framework for Open-Source LLMs
-                </h3>
-              </div>
-              <div class="flex flex-wrap gap-2.5">
-                <a
-                  href="https://github.com/vanyadln/ai-safety"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-semibold bg-ink text-cream hover:bg-coral transition"
-                >
-                  GitHub ↗
-                </a>
-                <a
-                  href="https://vanyadln.github.io/ai-safety/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-semibold bg-creamWarm text-ink border border-stone-300 hover:border-ink transition"
-                >
-                  Live App ↗
-                </a>
-              </div>
-            </div>
-
-            <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-              <div class="lg:col-span-8">
-                <ul class="space-y-3 text-sm sm:text-base text-inkMuted leading-relaxed list-disc pl-5">
-                  <li>Developed a runtime security proof of concept to investigate dormant <strong class="text-ink">LoRA backdoors</strong> in open-source LLMs through internal <strong class="text-ink">Layer-15 activation analysis</strong>, addressing limitations of conventional behavioral safety testing.</li>
-                  <li>Registered <strong class="text-ink">PyTorch forward hooks</strong> to extract and mean-pool hidden activation states across <strong class="text-ink">500 benign prompts</strong>, applying <strong class="text-ink">PCA and DBSCAN</strong> to identify structural anomalies in the models' latent representations.</li>
-                  <li>Observed a principal-component variance shift from <strong class="text-ink">0.18 to 86.20</strong> when comparing a clean <strong class="text-ink">Phi-2 baseline</strong> against a <strong class="text-ink">QLoRA-poisoned Phi-3-mini</strong> model, demonstrating a measurable signal for potential backdoor detection.</li>
-                  <li>Implemented experimental <strong class="text-ink">gradient-based trigger inversion</strong> on frozen model weights and developed an interactive web diagnostic dashboard to visualize model-risk indicators.</li>
-                </ul>
-              </div>
-
-              <div class="lg:col-span-4 bg-cream rounded-2xl p-5 border border-stone-200/80 space-y-4">
-                <div>
-                  <p class="text-xs uppercase tracking-wider text-inkMuted font-semibold">PC1 Variance Shift</p>
-                  <p class="font-editorial text-3xl font-bold text-coral mt-1">0.18 → 86.20</p>
-                  <p class="text-xs text-inkMuted mt-1">Clean Phi-2 baseline vs. QLoRA-poisoned Phi-3-mini</p>
-                </div>
-                <div class="pt-3 border-t border-stone-200/70">
-                  <p class="text-xs uppercase tracking-wider text-inkMuted font-semibold">Evaluation Corpus</p>
-                  <p class="font-editorial text-2xl font-bold text-ink mt-1">500 Prompts</p>
-                  <p class="text-xs text-inkMuted mt-1">Layer-15 forward hooks + PCA &amp; DBSCAN clustering</p>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- PROJECTS 3 & 4: COMPACT SECONDARY ROW -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <!-- PROJECT 3: REAL-TIME INTERVIEW ASSESSMENT ENGINE -->
-            <article data-category="fullstack ml" class="project-card bg-white rounded-3xl p-6 sm:p-7 border border-stone-200/90 shadow-sm flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between gap-2 mb-3">
-                  <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-creamWarm text-ink">
-                    Full-Stack &amp; Audio AI
-                  </span>
-                  <a href="https://github.com/vanyadln/interview-copilot" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-ink hover:text-coral">
-                    GitHub ↗
-                  </a>
-                </div>
-                <h3 class="text-2xl font-bold text-ink">Real-Time Interview Assessment Engine</h3>
-                <ul class="mt-4 space-y-2.5 text-sm text-inkMuted leading-relaxed list-disc pl-5">
-                  <li>Built a technical interview simulation platform using low-latency LLM APIs for role-specific question generation dynamically tailored to candidate profiles.</li>
-                  <li>Architected a client-side Web Speech API bridge for voice capture and transcription alongside structured telemetry parsing and SQLite progression logs.</li>
-                </ul>
-              </div>
-              <p class="mt-5 pt-4 border-t border-stone-100 text-xs font-semibold text-inkMuted">
-                Python • LLM APIs • Web Speech API • SQLite
-              </p>
-            </article>
-
-            <!-- PROJECT 4: CITYPULSE TELEMETRY -->
-            <article data-category="fullstack" class="project-card bg-white rounded-3xl p-6 sm:p-7 border border-stone-200/90 shadow-sm flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between gap-2 mb-3">
-                  <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-creamWarm text-ink">
-                    Streaming &amp; Geo-Telemetry
-                  </span>
-                  <a href="https://github.com/vanyadln/city-pulse-telemetry" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-ink hover:text-coral">
-                    GitHub ↗
-                  </a>
-                </div>
-                <h3 class="text-2xl font-bold text-ink">CityPulse Telemetry</h3>
-                <ul class="mt-4 space-y-2.5 text-sm text-inkMuted leading-relaxed list-disc pl-5">
-                  <li>Engineered a real-time data visualization platform streaming live telemetry packets over asynchronous WebSockets to a responsive map interface.</li>
-                  <li>Built an asynchronous FastAPI and Uvicorn backend paired with a React and Leaflet spatial dashboard for concurrent stream orchestration.</li>
-                </ul>
-              </div>
-              <p class="mt-5 pt-4 border-t border-stone-100 text-xs font-semibold text-inkMuted">
-                FastAPI • Asyncio • WebSockets • React.js • Leaflet.js
-              </p>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. TECHNICAL EXPERTISE -->
-    <section id="skills" class="max-w-6xl mx-auto px-6 sm:px-10 py-20 sm:py-24">
-      <div class="mb-12">
-        <p class="text-xs font-bold uppercase tracking-[0.18em] text-inkMuted mb-2">
-          03 / Technical Expertise
-        </p>
-        <h2 class="text-3xl sm:text-4xl font-bold text-ink">
-          Tools &amp; stack from <span class="text-coral">data to deployment.</span>
-        </h2>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="bg-white rounded-3xl p-7 border border-stone-200/90 shadow-sm">
-          <h3 class="font-editorial text-xl font-bold text-ink mb-4">Programming</h3>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-3.5 py-1.5 rounded-full text-sm font-medium bg-creamWarm text-ink">Python</span>
-            <span class="px-3.5 py-1.5 rounded-full text-sm font-medium bg-creamWarm text-ink">SQL</span>
-            <span class="px-3.5 py-1.5 rounded-full text-sm font-medium bg-creamWarm text-ink">TypeScript</span>
-            <span class="px-3.5 py-1.5 rounded-full text-sm font-medium bg-creamWarm text-ink">JavaScript</span>
-            <span class="px-3.5 py-1.5 rounded-full text-sm font-medium bg-creamWarm text-ink">C++</span>
-            <span class="px-3.5 py-1.5 rounded-full text-sm font-medium bg-creamWarm text-ink">HTML</span>
-            <span class="px-3.5 py-1.5 rounded-full text-sm font-medium bg-creamWarm text-ink">CSS</span>
-          </div>
-        </div>
-
-        <div class="bg-white rounded-3xl p-7 border border-stone-200/90 shadow-sm">
-          <h3 class="font-editorial text-xl font-bold text-ink mb-4">Data Science &amp; ML</h3>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-3.5 py-1.5 rounded-full text-sm font-medium bg-blushSoft text-ink">Pandas</span>
-            <span class="px-3.5 py-1.5 rounded-full text-sm font-medium bg-blushSoft text-ink">NumPy</span>
-            <span class="px-3.5 py-1.5 rounded-full text-sm font-medium bg-blushSoft text-ink">Scikit-learn</span>
-            <span class="px-3.5 py-1.5 rounded-full text-sm font-medium bg-blushSoft text-ink">PyTorch</span>
-            <span class="px-3.5 py-1.5 rounded-full text-sm font-medium bg-blushSoft text-ink">TensorFlow</span>
-            <span class="px-3.5 py-1.5 rounded-full text-sm font-medium bg-blushSoft text-ink">PCA</span>
-            <span class="px-3.5 py-1.5 rounded-full text-sm font-medium bg-blushSoft text-ink">DBSCAN</span>
-            <span class="px-3.5 py-1.5 rounded-full text-sm font-medium bg-blushSoft text-ink">Statistical Sampling</span>
-          </div>
-        </div>
-
-        <div class="bg-white rounded-3xl p-7 border border-stone-200/90 shadow-sm">
-          <h3 class="font-editorial text-xl font-bold text-ink mb-4">Development &amp; Analytics</h3>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-3.5 py-1.5 rounded-full text-sm font-medium bg-creamWarm text-ink">Next.js</span>
-            <span class="px-3.5 py-1.5 rounded-full text-sm font-medium bg-creamWarm text-ink">React.js</span>
-            <span class="px-3.5 py-1.5 rounded-full text-sm font-medium bg-creamWarm text-ink">FastAPI</span>
-            <span class="px-3.5 py-1.5 rounded-full text-sm font-medium bg-creamWarm text-ink">REST APIs</span>
-            <span class="px-3.5 py-1.5 rounded-full text-sm font-medium bg-creamWarm text-ink">PostgreSQL</span>
-            <span class="px-3.5 py-1.5 rounded-full text-sm font-medium bg-creamWarm text-ink">Supabase</span>
-            <span class="px-3.5 py-1.5 rounded-full text-sm font-medium bg-creamWarm text-ink">SQLite</span>
-            <span class="px-3.5 py-1.5 rounded-full text-sm font-medium bg-creamWarm text-ink">Excel / Google Sheets</span>
-            <span class="px-3.5 py-1.5 rounded-full text-sm font-medium bg-creamWarm text-ink">Git</span>
-            <span class="px-3.5 py-1.5 rounded-full text-sm font-medium bg-creamWarm text-ink">GitHub</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <hr class="border-stone-200/80 max-w-6xl mx-auto" />
-
-    <!-- 5. CERTIFICATIONS & COMMUNITY LEADERSHIP -->
-    <section id="experience" class="max-w-6xl mx-auto px-6 sm:px-10 py-20 sm:py-24">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
-        <!-- Community Leadership -->
-        <div class="lg:col-span-6">
-          <p class="text-xs font-bold uppercase tracking-[0.18em] text-inkMuted mb-2">
-            04 / Community Leadership &amp; Volunteering
-          </p>
-          <h2 class="text-3xl font-bold text-ink mb-6">Outreach &amp; operations impact.</h2>
-
-          <div class="bg-white rounded-3xl p-7 border border-stone-200/90 shadow-sm">
-            <div class="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 class="text-xl font-bold text-ink">Intern — Outreach, Operations &amp; Fundraising</h3>
-              <span class="text-xs font-bold px-3 py-1 rounded-full bg-blushSoft text-coral">
-                July 2025 — Nov 2025
-              </span>
-            </div>
-            <p class="text-sm font-semibold text-inkMuted mt-1">Umeed-A Drop Of Hope • 80-Hour Program</p>
-            <p class="mt-4 text-sm sm:text-base text-inkMuted leading-relaxed">
-              Drove structured stakeholder outreach, campaign messaging, and follow-ups across an <strong class="text-ink">80-hour program</strong>, translating outreach insights into messaging improvements that secured <strong class="text-ink">₹3,000+</strong> in verified contributions.
-            </p>
-          </div>
-        </div>
-
-        <!-- Certifications -->
-        <div class="lg:col-span-6">
-          <p class="text-xs font-bold uppercase tracking-[0.18em] text-inkMuted mb-2">
-            05 / Certifications
-          </p>
-          <h2 class="text-3xl font-bold text-ink mb-6">Credentials &amp; simulations.</h2>
-
-          <div class="bg-white rounded-3xl p-7 border border-stone-200/90 shadow-sm divide-y divide-stone-100">
-            <div class="pb-4">
-              <p class="font-bold text-ink">Google</p>
-              <p class="text-sm text-inkMuted">Build Real World AI Applications with Gemini and Imagen Skill Badge</p>
-            </div>
-
-            <div class="py-4">
-              <p class="font-bold text-ink">Kaggle</p>
-              <p class="text-sm text-inkMuted">Intro to Deep Learning</p>
-            </div>
-
-            <div class="py-4">
-              <p class="font-bold text-ink">Kaggle</p>
-              <p class="text-sm text-inkMuted">Intro &amp; Intermediate Machine Learning</p>
-            </div>
-
-            <div class="pt-4">
-              <p class="font-bold text-ink">Deloitte Australia (Forage)</p>
-              <p class="text-sm text-inkMuted">Data Analytics Job Simulation</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. LET'S CONNECT -->
-    <section id="connect" class="bg-ink text-cream py-20 sm:py-24">
-      <div class="max-w-6xl mx-auto px-6 sm:px-10">
-        <div class="max-w-2xl">
-          <p class="text-xs font-bold uppercase tracking-[0.18em] text-amber-400 mb-3">
-            06 / Let's Connect
-          </p>
-          <h2 class="text-4xl sm:text-5xl font-bold leading-tight">
-            Let's build something <span class="text-pink-400 italic">sharp together.</span>
-          </h2>
-          <p class="mt-4 text-stone-300 leading-relaxed">
-            Open to summer internships, data science &amp; analytics roles, and full-stack engineering collaborations.
-          </p>
-        </div>
-
-        <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          <a href="mailto:vaniya.dhillon.ug24@nsut.ac.in" class="p-5 rounded-2xl bg-white/5 border border-white/10 hover:border-pink-400/60 transition">
-            <p class="text-xs uppercase tracking-wider text-stone-400">Primary Email</p>
-            <p class="mt-1 font-semibold text-white break-all">vaniya.dhillon.ug24@nsut.ac.in ↗</p>
-          </a>
-
-          <a href="mailto:vanudhillon@gmail.com" class="p-5 rounded-2xl bg-white/5 border border-white/10 hover:border-pink-400/60 transition">
-            <p class="text-xs uppercase tracking-wider text-stone-400">Alternate Email</p>
-            <p class="mt-1 font-semibold text-white">vanudhillon@gmail.com ↗</p>
-          </a>
-
-          <a href="tel:+917217819003" class="p-5 rounded-2xl bg-white/5 border border-white/10 hover:border-pink-400/60 transition">
-            <p class="text-xs uppercase tracking-wider text-stone-400">Phone</p>
-            <p class="mt-1 font-semibold text-white">+91 7217819003 ↗</p>
-          </a>
-
-          <a href="https://www.linkedin.com/in/vaniya-dhillon-7322a4324/" target="_blank" rel="noopener noreferrer" class="p-5 rounded-2xl bg-white/5 border border-white/10 hover:border-pink-400/60 transition">
-            <p class="text-xs uppercase tracking-wider text-stone-400">LinkedIn</p>
-            <p class="mt-1 font-semibold text-white">Connect on LinkedIn ↗</p>
-          </a>
-
-          <a href="https://github.com/vanyadln" target="_blank" rel="noopener noreferrer" class="p-5 rounded-2xl bg-white/5 border border-white/10 hover:border-pink-400/60 transition">
-            <p class="text-xs uppercase tracking-wider text-stone-400">GitHub</p>
-            <p class="mt-1 font-semibold text-white">github.com/vanyadln ↗</p>
-          </a>
-
-          <a href="https://leetcode.com/u/vaniyadhillon/" target="_blank" rel="noopener noreferrer" class="p-5 rounded-2xl bg-white/5 border border-white/10 hover:border-pink-400/60 transition">
-            <p class="text-xs uppercase tracking-wider text-stone-400">LeetCode</p>
-            <p class="mt-1 font-semibold text-white">View LeetCode Profile ↗</p>
-          </a>
-        </div>
-
-        <div class="mt-12 pt-8 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 text-xs text-stone-400">
-          <p>© 2026 Vaniya Dhillon. Built with care.</p>
-          <a href="./Vaniya_Dhillon_Resume.pdf" target="_blank" rel="noopener noreferrer" class="text-white hover:text-pink-400 font-semibold">
-            Download Resume (PDF) ↗
+            <span>GitHub</span>
+            <span class="arrow-glide arrow-glide-right text-[12px] text-muted">↗</span>
           </a>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- Footer -->
+  <footer class="border-t border-[#EAEAE6] py-7">
+    <div class="max-w-[1160px] mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-[12.5px] text-subtle">
+      <div>© <span id="year"></span> Vaniya Dhillon. All rights reserved.</div>
+      <div class="flex items-center gap-5">
+        <a href="Vaniya_Dhillon_Resume.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">Resume</a>
+        <a href="https://github.com/vanyadln" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">GitHub</a>
+        <a href="https://www.linkedin.com/in/vaniya-dhillon-4361602a8/" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Outlier77 Case Study Modal -->
+  <div
+    id="caseStudyModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="caseStudyTitle"
+  >
+    <div class="bg-white border border-[#E6E6E2] rounded-[28px] max-w-[620px] w-full p-6 sm:p-8 shadow-2xl">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span class="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-accent">
+            CASE STUDY • OUTLIER77
+          </span>
+          <h3 id="caseStudyTitle" class="mt-1 text-[24px] font-bold tracking-[-0.025em] text-ink">
+            Scaling from 5 to 25 Categories in Closed Beta
+          </h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeCaseStudy()"
+          aria-label="Close case study"
+          class="w-9 h-9 rounded-full border border-[#E6E6E2] flex items-center justify-center text-muted hover:text-ink hover:bg-[#F7F7F5] transition-colors cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="mt-5 space-y-4 text-[14px] leading-[1.65] text-[#444444]">
+        <p>
+          <strong class="text-ink">Problem:</strong> Creators and growth teams spend hours manually tracking trend outliers and category shifts across fragmented feeds without clear signals on what actually breaks out.
+        </p>
+        <p>
+          <strong class="text-ink">Execution:</strong> Built and iterated Outlier77 from a 0-to-1 MVP with 12 closed-beta users, expanding coverage from 5 initial categories to 25 based on early user workflows and demand.
+        </p>
+        <p>
+          <strong class="text-ink">Distribution:</strong> Pairing product iteration with social media and SEO workflows to bring organic discovery into the platform.
+        </p>
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-[#F0F0EC] flex justify-end">
+        <button
+          type="button"
+          onclick="closeCaseStudy()"
+          class="dark-pill px-5 py-2 rounded-full text-[13px] font-medium cursor-pointer"
+        >
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script>
-    // Autoplay hero video on page load
-    const heroVideo = document.getElementById('hero-featured-video');
-    if (heroVideo) {
-      heroVideo.muted = true;
-      heroVideo.play().catch(() => {});
-    }
+    document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Outlier77 Fast GSAP Auto-Slideshow (outlier-1.png -> outlier-2.png -> outlier-3.png -> outlier-4.png -> outlier-5.png)
+    // Outlier77 smooth GSAP slideshow
     const outlierSlides = [
-      './images/outlier-1.png',
-      './images/outlier-2.png',
-      './images/outlier-3.png',
-      './images/outlier-4.png',
-      './images/outlier-5.png',
+      { src: 'images/outlier-1.png', alt: 'Outlier77 slide 1' },
+      { src: 'images/outlier-2.png', alt: 'Outlier77 slide 2' },
+      { src: 'images/outlier-3.png', alt: 'Outlier77 slide 3' },
+      { src: 'images/outlier-4.png', alt: 'Outlier77 slide 4' },
+      { src: 'images/outlier-5.png', alt: 'Outlier77 slide 5' }
     ];
-    let currentSlide = 0;
-    let slideTimer = null;
 
-    function updateSlideIndicators(index) {
-      const counter = document.getElementById('outlier-slide-counter');
-      const thumbs = document.querySelectorAll('.outlier-thumb');
-      const dots = document.querySelectorAll('.outlier-dot');
+    let outlierIndex = 0;
+    const outlierImg = document.getElementById('outlierSlideImg');
 
-      if (counter) {
-        counter.textContent = `outlier-${index + 1}.png (${index + 1} / ${outlierSlides.length})`;
-      }
+    // Preload slideshow images for smooth transitions
+    outlierSlides.forEach((item) => {
+      const pre = new Image();
+      pre.src = item.src;
+    });
 
-      thumbs.forEach((thumb, idx) => {
-        if (idx === index) {
-          thumb.classList.add('ring-2', 'ring-coral', 'opacity-100');
-          thumb.classList.remove('opacity-75');
-        } else {
-          thumb.classList.remove('ring-2', 'ring-coral', 'opacity-100');
-          thumb.classList.add('opacity-75');
-        }
-      });
+    function animateOutlierSlide() {
+      if (!outlierImg) return;
+      outlierIndex = (outlierIndex + 1) % outlierSlides.length;
+      const nextSlide = outlierSlides[outlierIndex];
 
-      dots.forEach((dot, idx) => {
-        if (idx === index) {
-          dot.classList.add('w-7', 'bg-coral');
-          dot.classList.remove('w-2.5', 'bg-stone-300');
-        } else {
-          dot.classList.remove('w-7', 'bg-coral');
-          dot.classList.add('w-2.5', 'bg-stone-300');
-        }
-      });
-    }
-
-    function animateOutlierSlide(targetIndex) {
-      currentSlide = ((targetIndex % outlierSlides.length) + outlierSlides.length) % outlierSlides.length;
-      const mainImg = document.getElementById('outlier-main-img');
-      updateSlideIndicators(currentSlide);
-
-      if (!mainImg) return;
-
-      if (typeof gsap !== 'undefined') {
-        gsap.killTweensOf(mainImg);
-        gsap.to(mainImg, {
+      if (window.gsap) {
+        gsap.to(outlierImg, {
           opacity: 0,
-          x: -20,
-          scale: 0.985,
-          duration: 0.2,
-          ease: 'power2.in',
+          x: -10,
+          scale: 0.992,
+          duration: 0.32,
+          ease: 'power1.inOut',
           onComplete: () => {
-            mainImg.src = `${outlierSlides[currentSlide]}?v=${Date.now()}`;
-            mainImg.alt = `outlier-${currentSlide + 1}.png`;
+            outlierImg.src = nextSlide.src;
+            outlierImg.alt = nextSlide.alt;
             gsap.fromTo(
-              mainImg,
-              { opacity: 0, x: 22, scale: 0.985 },
-              { opacity: 1, x: 0, scale: 1, duration: 0.32, ease: 'power3.out' }
+              outlierImg,
+              { opacity: 0, x: 10, scale: 0.992 },
+              {
+                opacity: 1,
+                x: 0,
+                scale: 1,
+                duration: 0.48,
+                ease: 'power2.out'
+              }
             );
-          },
-        });
-      } else {
-        mainImg.src = `${outlierSlides[currentSlide]}?v=${Date.now()}`;
-        mainImg.alt = `outlier-${currentSlide + 1}.png`;
-      }
-    }
-
-    function startOutlierAutoplay() {
-      stopOutlierAutoplay();
-      slideTimer = setInterval(() => {
-        animateOutlierSlide(currentSlide + 1);
-      }, 2200);
-    }
-
-    function stopOutlierAutoplay() {
-      if (slideTimer) {
-        clearInterval(slideTimer);
-        slideTimer = null;
-      }
-    }
-
-    function selectOutlierSlide(index, resetTimer = false) {
-      animateOutlierSlide(index);
-      if (resetTimer) {
-        startOutlierAutoplay();
-      }
-    }
-
-    const slideshowBox = document.getElementById('outlier-slideshow-box');
-    if (slideshowBox) {
-      slideshowBox.addEventListener('mouseenter', stopOutlierAutoplay);
-      slideshowBox.addEventListener('mouseleave', startOutlierAutoplay);
-    }
-
-    updateSlideIndicators(0);
-    startOutlierAutoplay();
-
-    // Project category filter
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    const projectCards = document.querySelectorAll('.project-card');
-
-    filterButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const filter = btn.getAttribute('data-filter');
-
-        filterButtons.forEach((b) => {
-          b.classList.remove('bg-ink', 'text-cream');
-          b.classList.add('bg-white', 'text-ink', 'border', 'border-stone-200');
-        });
-        btn.classList.remove('bg-white', 'text-ink', 'border', 'border-stone-200');
-        btn.classList.add('bg-ink', 'text-cream');
-
-        projectCards.forEach((card) => {
-          const cats = (card.getAttribute('data-category') || '').split(' ');
-          if (filter === 'all' || cats.includes(filter)) {
-            card.classList.remove('hidden');
-          } else {
-            card.classList.add('hidden');
           }
         });
+      } else {
+        outlierImg.src = nextSlide.src;
+        outlierImg.alt = nextSlide.alt;
+      }
+    }
+
+    setInterval(animateOutlierSlide, 2400);
+
+    // GSAP entrance & scroll animations
+    if (window.gsap) {
+      if (window.ScrollTrigger) {
+        gsap.registerPlugin(ScrollTrigger);
+      }
+
+      gsap.from('.hero-stagger', {
+        y: 16,
+        opacity: 0,
+        duration: 0.65,
+        stagger: 0.06,
+        ease: 'power2.out',
+        clearProps: 'transform,opacity'
       });
-    });
+
+      if (window.ScrollTrigger) {
+        gsap.utils.toArray('.reveal-card').forEach((card) => {
+          gsap.from(card, {
+            y: 18,
+            opacity: 0,
+            duration: 0.55,
+            ease: 'power2.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: card,
+              start: 'top 88%',
+              once: true
+            }
+          });
+        });
+      }
+    }
+
+    // Modal helpers
+    const caseStudyModal = document.getElementById('caseStudyModal');
+
+    function openCaseStudy() {
+      if (!caseStudyModal) return;
+      caseStudyModal.classList.remove('hidden');
+      caseStudyModal.classList.add('flex');
+    }
+
+    function closeCaseStudy() {
+      if (!caseStudyModal) return;
+      caseStudyModal.classList.add('hidden');
+      caseStudyModal.classList.remove('flex');
+    }
+
+    if (caseStudyModal) {
+      caseStudyModal.addEventListener('click', (e) => {
+        if (e.target === caseStudyModal) closeCaseStudy();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeCaseStudy();
+      });
+    }
   </script>
 </body>
 </html>
